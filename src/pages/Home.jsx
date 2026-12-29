@@ -1,5 +1,6 @@
 ﻿import useFetch from '../hooks/useFetch'
 import RequestStatus from '../components/RequestStatus'
+import ProductCard from '../components/ProductCard'
 export default function Home() {
   const products = useFetch('')
   if (products.loading || products.error)
@@ -8,11 +9,11 @@ export default function Home() {
     <>
       <h1>All products</h1>
       {products.data?.length ? (
-        <ul>
+        <div className="grid">
           {products.data.map((product) => (
-            <li key={product.id}>{product.title}</li>
+            <ProductCard key={product.id} product={product} />
           ))}
-        </ul>
+        </div>
       ) : (
         <p>No products available.</p>
       )}
