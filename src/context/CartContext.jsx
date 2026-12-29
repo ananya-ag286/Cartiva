@@ -1,15 +1,22 @@
-﻿import { createContext, useContext, useState } from 'react'
+﻿import { createContext, useContext } from 'react'
+import useStoredItems from '../hooks/useStoredItems'
 const CartContext = createContext(null)
 export const useCart = () => useContext(CartContext)
 export function CartProvider({ children }) {
-  const [items, setItems] = useState([])
+  const [items, setItems] = useStoredItems(
+    'cartiva.cart',
+    (item) =>
+      Number.isSafeInteger(item.quantity) &&
+      item.quantity > 0 &&
+      Number.isSafeInteger(Math.round(item.price * 100) * item.quantity),
+  )
   const count = items.reduce((sum, item) => sum + item.quantity, 0)
   function add(product) {
     setItems((current) => {
       if (!current.some((item) => item.id === product.id))
         return [...current, { ...product, quantity: 1 }]
       return current.map((item) =>
-        item.id === product.id
+        item.id === product.id && Number.isSafeInteger(item.quantity + 1)
           ? { ...item, quantity: item.quantity + 1 }
           : item,
       )
