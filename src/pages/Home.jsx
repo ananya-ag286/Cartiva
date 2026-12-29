@@ -21,6 +21,9 @@ export default function Home() {
   const results = (products.data || []).filter((item) =>
     item.title.toLowerCase().includes(query.trim().toLowerCase()),
   )
+  const sort = params.get('sort') || ''
+  if (sort === 'low') results.sort((a, b) => a.price - b.price)
+  if (sort === 'high') results.sort((a, b) => b.price - a.price)
   return (
     <>
       <div className="row between toolbar">
@@ -54,6 +57,15 @@ export default function Home() {
             </button>
           ))}
         </div>
+        <select
+          aria-label="Sort products"
+          value={sort}
+          onChange={(e) => change('sort', e.target.value)}
+        >
+          <option value="">Sort by: Default</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+        </select>
       </div>
       {categories.error && (
         <RequestStatus request={categories} label="categories" />
