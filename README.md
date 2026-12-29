@@ -2,14 +2,14 @@
 
 [Open the live storefront](https://cartiva-gules.vercel.app) · [GitHub repository](https://github.com/ananya-ag286/Cartiva)
 
-Cartiva is a responsive storefront built for Milestone Project 2. Browse the Fake Store catalog, save items for later and review a cart in USD. The checkout is a client-side demonstration. It never submits customer data, creates orders or processes payments.
+Cartiva is a responsive storefront built for Milestone Project 2. Browse the Fake Store catalog, save items for later and review a cart in INR. The checkout is a client-side demonstration. It never submits customer data, creates orders or processes payments.
 
 ## Features
 
 - Search titles as you type, filter by category and sort prices in either direction. The URL remembers these choices.
 - Open a product for its full description, image, rating and review count.
 - Add from the grid or details page. Repeated additions increase quantity. The navigation badge counts units.
-- Change quantities, remove products and review line totals and the grand total. Calculations use integer cents.
+- Change quantities, remove products and review line totals and the grand total. Cart calculations use integer USD cents. Prices display in INR using the fixed demo rate of ₹85 per USD configured in `src/format.js`. This rate is illustrative and does not update live.
 - Save a wishlist and cart in localStorage on the current browser and origin. If storage is blocked, changes last for the current session in memory.
 - Retry failed requests and recover from empty results, unknown products and missing routes.
 - Try the checkout with sample details. Browser validation checks required fields and email format.

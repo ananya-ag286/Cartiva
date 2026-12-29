@@ -1,8 +1,10 @@
-﻿const usd = new Intl.NumberFormat('en-US', {
+﻿const demoInrPerUsd = 85
+const inr = new Intl.NumberFormat('en-IN', {
   style: 'currency',
-  currency: 'USD',
+  currency: 'INR',
 })
-export const money = (value) => usd.format(value)
+export const money = (usd) =>
+  inr.format((Math.round(usd * 100) * demoInrPerUsd) / 100)
 export const categoryName = (name) =>
   name === 'jewelery'
     ? 'Jewelry'
