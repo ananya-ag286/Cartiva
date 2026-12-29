@@ -471,3 +471,24 @@ button:disabled {
     gap: 12px;
   }
 }
+form {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+  grid-template-columns: 100%;
+}
+form input {
+  width: 100%;
+  display: block;
+  margin-top: 4px;
+}
+form [role='status'] {
+  color: #287a4d;
+}
+.summary {
+  min-width: 0;
+  grid-template-columns: 100%;
+}
+summary::-webkit-details-marker {
+  display: none;
+}

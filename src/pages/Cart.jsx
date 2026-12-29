@@ -1,4 +1,5 @@
-﻿import { Link } from 'react-router-dom'
+﻿import Checkout from '../components/Checkout'
+import { Link } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
 import { money } from '../format'
 import { ProductImage } from '../components/ProductInfo'
@@ -63,6 +64,7 @@ export default function Cart() {
           <div className="row between">
             Total<strong className="grand">{money(total / 100)}</strong>
           </div>
+          <Checkout />
           <Link to="/">Continue Shopping</Link>
         </aside>
       </div>
