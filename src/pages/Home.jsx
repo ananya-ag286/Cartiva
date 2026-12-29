@@ -1,21 +1,80 @@
-﻿import useFetch from '../hooks/useFetch'
+﻿import { useSearchParams } from 'react-router-dom'
+import useFetch from '../hooks/useFetch'
 import RequestStatus from '../components/RequestStatus'
 import ProductCard from '../components/ProductCard'
+import Icon from '../components/Icon'
+import { categoryName } from '../format'
 export default function Home() {
-  const products = useFetch('')
-  if (products.loading || products.error)
-    return <RequestStatus request={products} label="products" />
+  const [params, setParams] = useSearchParams()
+  const query = params.get('q') || ''
+  const category = params.get('category') || ''
+  const categories = useFetch('/categories')
+  const products = useFetch(
+    category ? '/category/' + encodeURIComponent(category) : '',
+  )
+  function change(key, value) {
+    const next = new URLSearchParams(params)
+    if (value) next.set(key, value)
+    else next.delete(key)
+    setParams(next, { replace: true })
+  }
+  const results = (products.data || []).filter((item) =>
+    item.title.toLowerCase().includes(query.trim().toLowerCase()),
+  )
   return (
     <>
-      <h1>All products</h1>
-      {products.data?.length ? (
+      <div className="row between toolbar">
+        <h1>Shop products</h1>
+        <label className="search">
+          <Icon name="search" />
+          <input
+            type="search"
+            aria-label="Search products"
+            placeholder="Search products..."
+            value={query}
+            onChange={(e) => change('q', e.target.value)}
+          />
+        </label>
+      </div>
+      <div className="row between filters">
+        <div className="row categories">
+          <button
+            aria-pressed={!category}
+            onClick={() => change('category', '')}
+          >
+            All Categories
+          </button>
+          {categories.data?.map((name) => (
+            <button
+              key={name}
+              aria-pressed={category === name}
+              onClick={() => change('category', name)}
+            >
+              {categoryName(name)}
+            </button>
+          ))}
+        </div>
+      </div>
+      {categories.error && (
+        <RequestStatus request={categories} label="categories" />
+      )}
+      {products.loading || products.error ? (
+        <RequestStatus request={products} label="products" />
+      ) : results.length ? (
         <div className="grid">
-          {products.data.map((product) => (
+          {results.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
       ) : (
-        <p>No products available.</p>
+        <section className="message">
+          <h2>
+            {query || category
+              ? 'No matching products'
+              : 'No products available.'}
+          </h2>
+          <button onClick={() => setParams({})}>Clear filters</button>
+        </section>
       )}
     </>
   )

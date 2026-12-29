@@ -1,4 +1,5 @@
 ﻿const paths = {
+  search: 'M18 10a8 8 0 11-16 0 8 8 0 0116 0M16 16l6 6',
   cart: 'M2 3h3l3 13h11l3-9H6 M10 20a1 1 0 11-2 0 1 1 0 012 0 M20 20a1 1 0 11-2 0 1 1 0 012 0',
 }
 export default function Icon({ name }) {
