@@ -2,6 +2,7 @@
 import { useEffect } from 'react'
 import ProductDetails from './pages/ProductDetails'
 import { useCart } from './context/CartContext'
+import Cart from './pages/Cart'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
 import './index.css'
@@ -31,7 +32,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/product/:id" element={<ProductDetails />} />
-          <Route path="/cart" element={<h1>Shopping cart</h1>} />
+          <Route path="/cart" element={<Cart />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

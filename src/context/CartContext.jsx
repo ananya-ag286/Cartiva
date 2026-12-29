@@ -15,8 +15,20 @@ export function CartProvider({ children }) {
       )
     })
   }
+  function decrease(id) {
+    setItems((current) =>
+      current.map((item) =>
+        item.id === id && item.quantity > 1
+          ? { ...item, quantity: item.quantity - 1 }
+          : item,
+      ),
+    )
+  }
+  function remove(id) {
+    setItems((current) => current.filter((item) => item.id !== id))
+  }
   return (
-    <CartContext.Provider value={{ items, count, add }}>
+    <CartContext.Provider value={{ items, count, add, decrease, remove }}>
       {children}
     </CartContext.Provider>
   )
