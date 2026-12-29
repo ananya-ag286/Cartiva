@@ -3,6 +3,7 @@ import { useEffect } from 'react'
 import ProductDetails from './pages/ProductDetails'
 import { useCart } from './context/CartContext'
 import Cart from './pages/Cart'
+import Wishlist from './pages/Wishlist'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
 import './index.css'
@@ -22,6 +23,10 @@ export default function App() {
             Cartiva
           </Link>
           <NavLink to="/">Home</NavLink>
+          <NavLink to="/wishlist" aria-label="Wishlist">
+            <Icon name="heart" />
+            <span className="nav-label">Wishlist</span>
+          </NavLink>
           <NavLink to="/cart">
             <Icon name="cart" />
             Cart <span className="badge">{count}</span>
@@ -33,6 +38,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/product/:id" element={<ProductDetails />} />
           <Route path="/cart" element={<Cart />} />
+          <Route path="/wishlist" element={<Wishlist />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

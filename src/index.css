@@ -439,3 +439,35 @@ button:disabled {
     gap: 3px;
   }
 }
+.save {
+  border-radius: 50%;
+  background: white;
+  color: var(--muted);
+  width: 44px;
+  border: 1px solid var(--line);
+  padding: 0;
+}
+.card .save {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+.save:hover,
+.save[aria-pressed='true'] {
+  color: var(--green);
+  background: var(--sage);
+}
+.save[aria-pressed='true'] svg {
+  fill: currentColor;
+}
+@media (max-width: 650px) {
+  .nav-label {
+    display: none;
+  }
+  nav a {
+    gap: 5px;
+  }
+  nav {
+    gap: 12px;
+  }
+}

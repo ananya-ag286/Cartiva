@@ -29,7 +29,7 @@ function restore(key, validate) {
     return []
   }
 }
-export default function useStoredItems(key, validate) {
+export default function useStoredItems(key, validate = () => true) {
   const [items, setItems] = useState(() => restore(key, validate))
   useEffect(() => {
     try {

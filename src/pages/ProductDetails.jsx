@@ -1,4 +1,5 @@
-﻿import AddButton from '../components/AddButton'
+﻿import SaveButton from '../components/SaveButton'
+import AddButton from '../components/AddButton'
 import { Link, useParams, useLocation } from 'react-router-dom'
 import useFetch from '../hooks/useFetch'
 import RequestStatus from '../components/RequestStatus'
@@ -28,7 +29,10 @@ export default function ProductDetails() {
             <Rating rating={product.rating} />
             <strong className="price">{money(product.price)}</strong>
             <p>{product.description}</p>
-            <AddButton product={product} />
+            <div className="row">
+              <AddButton product={product} />
+              <SaveButton product={product} />
+            </div>
           </div>
         </article>
       ) : (
