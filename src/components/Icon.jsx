@@ -1,0 +1,20 @@
+﻿const paths = {
+  cart: 'M2 3h3l3 13h11l3-9H6 M10 20a1 1 0 11-2 0 1 1 0 012 0 M20 20a1 1 0 11-2 0 1 1 0 012 0',
+}
+export default function Icon({ name }) {
+  return (
+    <svg
+      width="21"
+      height="21"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d={paths[name]} />
+    </svg>
+  )
+}

@@ -1,6 +1,8 @@
 ﻿import { Routes, Route, Link, NavLink, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import NotFound from './pages/NotFound'
+import './index.css'
+import Icon from './components/Icon'
 export default function App() {
   const { pathname } = useLocation()
   useEffect(() => {
@@ -10,9 +12,15 @@ export default function App() {
     <>
       <header>
         <nav>
-          <Link to="/">Cartiva</Link>
+          <Link className="brand" to="/">
+            <img src="/bag.svg" alt="" />
+            Cartiva
+          </Link>
           <NavLink to="/">Home</NavLink>
-          <NavLink to="/cart">Cart</NavLink>
+          <NavLink to="/cart">
+            <Icon name="cart" />
+            Cart
+          </NavLink>
         </nav>
       </header>
       <main>
@@ -23,6 +31,12 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
+      <footer>
+        <div className="footer">
+          <strong>© 2026 Cartiva</strong>
+          <Link to="/">Browse products</Link>
+        </div>
+      </footer>
     </>
   )
 }
