@@ -1,5 +1,6 @@
 ﻿import { Routes, Route, Link, NavLink, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
+import ProductDetails from './pages/ProductDetails'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
 import './index.css'
@@ -27,7 +28,7 @@ export default function App() {
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/product/:id" element={<h1>Product details</h1>} />
+          <Route path="/product/:id" element={<ProductDetails />} />
           <Route path="/cart" element={<h1>Shopping cart</h1>} />
           <Route path="*" element={<NotFound />} />
         </Routes>

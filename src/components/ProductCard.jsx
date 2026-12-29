@@ -1,10 +1,11 @@
-﻿import { Link } from 'react-router-dom'
+﻿import { Link, useLocation } from 'react-router-dom'
 import { money, categoryName } from '../format'
 import { ProductImage, Rating } from './ProductInfo'
 export default function ProductCard({ product }) {
+  const { search } = useLocation()
   return (
     <article className="card">
-      <Link to={'/product/' + product.id}>
+      <Link state={{ search }} to={'/product/' + product.id}>
         <ProductImage product={product} />
         <div className="row between">
           <small>{categoryName(product.category)}</small>
