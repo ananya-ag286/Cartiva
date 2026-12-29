@@ -7,9 +7,7 @@
     )
   return (
     <div role="alert" className="message">
-      <p style={{ color: '#B83C3C' }}>
-        We couldn’t load {label}. Please try again.
-      </p>
+      <p className="error">We couldn’t load {label}. Please try again.</p>
       <button onClick={request.retry}>Try again</button>
     </div>
   )

@@ -7,6 +7,7 @@ import Wishlist from './pages/Wishlist'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
 import './index.css'
+import ThemeToggle from './components/ThemeToggle'
 import Icon from './components/Icon'
 export default function App() {
   const { count } = useCart()
@@ -34,6 +35,7 @@ export default function App() {
             <Icon name="cart" />
             Cart <span className="badge">{count}</span>
           </NavLink>
+          <ThemeToggle />
         </nav>
       </header>
       <main id="content" tabIndex={-1}>
