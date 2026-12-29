@@ -70,7 +70,7 @@ main,
 }
 main {
   flex: 1;
-  padding: 40px 0 64px;
+  padding: 24px 0 40px;
 }
 header {
   position: sticky;
@@ -143,7 +143,7 @@ h3 {
   letter-spacing: -0.035em;
 }
 h1 {
-  font-size: clamp(30px, 4vw, 40px);
+  font-size: clamp(30px, 3vw, 32px);
   color: var(--green);
 }
 button,
@@ -202,15 +202,12 @@ small,
   .brand img {
     width: 28px;
   }
-  main {
-    padding-top: 24px;
-  }
 }
 .grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 22px;
-  margin-top: 26px;
+  margin-top: 18px;
 }
 .card,
 .surface {
@@ -288,25 +285,30 @@ small,
 }
 .search svg {
   position: absolute;
-  top: 13px;
+  top: 10px;
   left: 14px;
   color: var(--muted);
 }
 .search input {
   width: 100%;
-  padding-left: 44px;
+  min-height: 42px;
+  padding: 8px 14px 8px 44px;
 }
 .filters {
-  margin-top: 28px;
+  margin-top: 18px;
 }
 .filters,
 .categories {
   flex-wrap: wrap;
 }
+.categories button,
+select {
+  min-height: 40px;
+  padding: 7px 14px;
+  font-size: 14px;
+}
 .categories button {
   border-radius: 24px;
-  font-size: 14px;
-  padding: 9px 17px;
   border: 1px solid var(--green);
 }
 .categories [aria-pressed='false'] {
@@ -317,6 +319,16 @@ small,
 .categories button:hover {
   background: var(--sage);
   color: var(--dark);
+}
+@media (max-width: 900px) {
+  .categories {
+    gap: 6px;
+  }
+  .categories button,
+  select {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
 }
 @media (max-width: 650px) {
   .toolbar {
@@ -330,16 +342,8 @@ small,
   .filters {
     margin-top: 16px;
   }
-  .categories {
-    gap: 6px;
-  }
-  .categories button {
-    font-size: 13px;
-    padding: 6px 10px;
-  }
 }
 select {
-  font-size: 14px;
   color: var(--green);
   font-weight: 600;
 }
