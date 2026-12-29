@@ -85,7 +85,7 @@ nav a {
   gap: 10px;
 }
 nav {
-  min-height: 78px;
+  min-height: 68px;
   gap: 30px;
 }
 nav a {
@@ -187,7 +187,7 @@ small,
 @media (max-width: 650px) {
   nav {
     gap: 16px;
-    min-height: 66px;
+    min-height: 60px;
     font-size: 14px;
   }
   .brand {
@@ -214,6 +214,9 @@ small,
   padding: 20px;
 }
 .card {
+  display: flex;
+  flex-direction: column;
+  container-type: inline-size;
   position: relative;
   transition: box-shadow 0.2s;
 }
@@ -221,16 +224,16 @@ small,
   box-shadow: 0 6px 20px #24483d12;
 }
 .card a {
-  display: block;
+  flex: 1;
 }
 .product-image {
   display: block;
   width: 100%;
-  height: 212px;
+  height: 204px;
   background: var(--image);
   object-fit: contain;
-  padding: 12px;
-  margin-bottom: 18px;
+  padding: 8px;
+  margin-bottom: 12px;
 }
 .card h2 {
   font-size: 17px;
@@ -384,6 +387,7 @@ select {
   font-size: 13px;
 }
 .card .add {
+  white-space: nowrap;
   font-size: 14px;
   gap: 7px;
   padding: 10px 13px;
@@ -402,6 +406,28 @@ select {
     font-size: 19px;
   }
 }
+@container (max-width: 253px) {
+  .card .price {
+    font-size: 18px;
+  }
+  .card .add {
+    padding-inline: 10px;
+  }
+  .card .add {
+    gap: 5px;
+  }
+}
+@container (max-width: 238px) {
+  .card .add svg {
+    display: none;
+  }
+}
+@container (max-width: 213px) {
+  .card > .row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
 .basket {
   display: grid;
   grid-template-columns: 1fr 30%;
@@ -411,7 +437,7 @@ select {
 }
 .cart-item {
   display: grid;
-  grid-template-columns: 96px 1fr auto 90px;
+  grid-template-columns: 96px 1fr auto max-content;
   gap: 18px;
   align-items: center;
   margin-bottom: 16px;

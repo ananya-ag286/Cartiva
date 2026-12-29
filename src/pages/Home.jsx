@@ -27,7 +27,7 @@ export default function Home() {
   return (
     <>
       <div className="row between toolbar">
-        <h1>Shop products</h1>
+        <h1>Shop Products</h1>
         <label className="search">
           <Icon name="search" />
           <input
