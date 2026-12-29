@@ -76,7 +76,7 @@ The browser uses Fetch to read [Fake Store API](https://fakestoreapi.com). The A
 
 ## Testing and deployment
 
-Browser checks used Edge through Playwright at 375, 768, 1024 and 1440 pixels. To repeat the main flow, filter Electronics by “sSd”, switch both price directions, open a result and refresh. Add the same product from two pages, check the quantity and totals, reload the cart, then remove it. Also check wishlist persistence, invalid checkout input, `/product/abc` and an unknown route. To test recovery, take the browser offline after loading the app, change category, reconnect and retry.
+Browser checks used Edge through Playwright in both themes at 375, 768, 1024, 1440 and 1920 pixels. To repeat the main flow, filter Electronics by “sSd”, switch both price directions, open a result and refresh. Add the same product from two pages, check the quantity and totals, reload the cart, then remove it. Also check wishlist persistence, invalid checkout input, `/product/abc` and an unknown route. To test recovery, take the browser offline after loading the app, change category, reconnect and retry.
 
 Vercel is connected to the GitHub repository. The Vite project uses `npm run build` and serves `dist`. The rewrite in `vercel.json` lets React Router handle direct visits and refreshes. For a separate deployment, import the repository into Vercel, select Vite and deploy from the repository root.
 
