@@ -343,3 +343,29 @@ select {
     margin: 14px 0;
   }
 }
+.badge {
+  border-radius: 50px;
+  background: var(--sage);
+  color: var(--dark);
+  padding: 2px 7px;
+  font-size: 13px;
+}
+.card .add {
+  font-size: 14px;
+  gap: 7px;
+  padding: 10px 13px;
+}
+.card .add svg {
+  width: 18px;
+}
+@media (max-width: 1200px) {
+  .card {
+    padding: 15px;
+  }
+  .card .add {
+    padding: 10px;
+  }
+  .card .price {
+    font-size: 19px;
+  }
+}

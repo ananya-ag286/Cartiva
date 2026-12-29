@@ -1,11 +1,13 @@
 ﻿import { Routes, Route, Link, NavLink, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import ProductDetails from './pages/ProductDetails'
+import { useCart } from './context/CartContext'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
 import './index.css'
 import Icon from './components/Icon'
 export default function App() {
+  const { count } = useCart()
   const { pathname } = useLocation()
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -21,7 +23,7 @@ export default function App() {
           <NavLink to="/">Home</NavLink>
           <NavLink to="/cart">
             <Icon name="cart" />
-            Cart
+            Cart <span className="badge">{count}</span>
           </NavLink>
         </nav>
       </header>
