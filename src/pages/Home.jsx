@@ -67,7 +67,8 @@ export default function Home() {
           <option value="high">Price: High to Low</option>
         </select>
       </div>
-      {categories.error && (
+      {(categories.error ||
+        (!categories.loading && !categories.data?.length)) && (
         <RequestStatus request={categories} label="categories" />
       )}
       {products.loading || products.error ? (

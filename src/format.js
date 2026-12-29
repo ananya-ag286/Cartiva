@@ -4,4 +4,6 @@
 })
 export const money = (value) => usd.format(value)
 export const categoryName = (name) =>
-  name.replace(/(^| )\w/g, (letter) => letter.toUpperCase())
+  name === 'jewelery'
+    ? 'Jewelry'
+    : name.replace(/(^| )\w/g, (letter) => letter.toUpperCase())

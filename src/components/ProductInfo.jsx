@@ -1,8 +1,13 @@
 ﻿export function Rating({ rating }) {
   return (
     <span className="rating">
-      <span aria-label="Rating">★</span> {rating.rate}{' '}
-      <span className="muted">({rating.count})</span>
+      <span role="img" aria-label="Rating out of five">
+        ★
+      </span>{' '}
+      {rating.rate}{' '}
+      <span className="muted" title="Rating count">
+        ({rating.count})
+      </span>
     </span>
   )
 }

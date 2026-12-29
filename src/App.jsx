@@ -16,6 +16,9 @@ export default function App() {
   }, [pathname])
   return (
     <>
+      <a href="#content" className="skip button">
+        Skip to content
+      </a>
       <header>
         <nav>
           <Link className="brand" to="/">
@@ -33,7 +36,7 @@ export default function App() {
           </NavLink>
         </nav>
       </header>
-      <main>
+      <main id="content" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/product/:id" element={<ProductDetails />} />
