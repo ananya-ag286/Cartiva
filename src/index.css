@@ -2,6 +2,8 @@
   box-sizing: border-box;
 }
 :root {
+  --nav-height: 62px;
+  scroll-padding-top: calc(var(--nav-height) + 8px);
   --page: #f8f7f4;
   --surface: white;
   --text: #222823;
@@ -71,6 +73,9 @@ main {
   padding: 40px 0 64px;
 }
 header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   background: var(--navbar);
   color: var(--nav-text);
 }
@@ -85,11 +90,13 @@ nav a {
   gap: 10px;
 }
 nav {
-  min-height: 68px;
-  gap: 30px;
+  min-height: var(--nav-height);
+  gap: 24px;
+  font-size: 15px;
 }
 nav a {
-  padding: 10px 0;
+  min-height: 44px;
+  padding: 6px 0;
   font-weight: 600;
 }
 nav .active:not(.brand) {
@@ -99,14 +106,14 @@ nav a:hover {
   color: var(--nav-hover);
 }
 .brand {
-  font-size: 28px;
+  font-size: 25px;
   font-weight: 750;
   letter-spacing: -1px;
   margin-right: auto;
   gap: 7px;
 }
 .brand img {
-  width: 34px;
+  width: 30px;
 }
 footer {
   border-top: 1px solid var(--line);
@@ -186,8 +193,7 @@ small,
 }
 @media (max-width: 650px) {
   nav {
-    gap: 16px;
-    min-height: 60px;
+    gap: 6px;
     font-size: 14px;
   }
   .brand {
@@ -383,7 +389,7 @@ select {
   border-radius: 50px;
   background: var(--sage);
   color: var(--dark);
-  padding: 2px 7px;
+  padding: 1px 7px;
   font-size: 13px;
 }
 .card .add {
@@ -530,9 +536,6 @@ button:disabled {
   nav a {
     gap: 5px;
   }
-  nav {
-    gap: 12px;
-  }
 }
 form {
   display: grid;
@@ -556,24 +559,18 @@ summary::-webkit-details-marker {
   display: none;
 }
 .skip {
-  position: absolute;
+  position: fixed;
   top: -100px;
   left: 12px;
-  z-index: 1;
+  z-index: 11;
 }
 .skip:focus {
   top: 10px;
-}
-nav a {
-  min-height: 44px;
 }
 @media (max-width: 650px) {
   nav a[aria-label='Wishlist'] {
     width: 44px;
     justify-content: center;
-  }
-  nav {
-    gap: 6px;
   }
 }
 
